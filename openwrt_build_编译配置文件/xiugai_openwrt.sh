@@ -1,0 +1,34 @@
+sed -i '1c root:$1$aS8uqI7w$HiE5HtDj99NqkC06Afpft1:18897:0:99999:7:::' package/base-files/files/etc/shadow;
+echo "修改root密码成功"
+echo -e '''
+t
+
+   ██████    ██                           ████      ████ 
+  ██░░░░██  ░██                          █░░░ █    █░░░██
+ ██    ░░  ██████  ██████   ██████      ░    ░█   ░█  █░█
+░██       ░░░██░  ██░░░░██ ██░░░░          ███    ░█ █ ░█
+░██         ░██  ░██   ░██░░█████         █░░     ░██  ░█
+░░██    ██  ░██  ░██   ░██ ░░░░░██       █      ██░█   ░█
+ ░░██████   ░░██ ░░██████  ██████  █████░██████░██░ ████ 
+  ░░░░░░     ░░   ░░░░░░  ░░░░░░  ░░░░░ ░░░░░░ ░░  ░░░░  
+
+ -----------------------------------------------------
+ %D %V, %C
+ -----------------------------------------------------
+
+''' > package/base-files/files/etc/banner;
+echo "修改banner成功";
+sed -i '1i src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main' feeds.conf.default
+sed -i '2i src-git passwall_luci https://github.com/Openwrt-Passwall/openwrt-passwall.git;main' feeds.conf.default
+sed -i '3i src-git kenzo https://github.com/kenzok8/openwrt-packages' feeds.conf.default
+sed -i '4i src-git small https://github.com/kenzok8/small' feeds.conf.default
+./scripts/feeds update -a && rm -rf feeds/luci/applications/luci-app-mosdns
+rm -rf feeds/packages/net/{alist,adguardhome,mosdns,xray*,v2ray*,v2ray*,sing*,smartdns}
+rm -rf feeds/packages/utils/v2dat
+# rm -rf feeds/packages/lang/golang
+# git clone https://github.com/kenzok8/golang feeds/packages/lang/golang
+rm -rf feeds/packages/lang/golang
+git clone https://github.com/kenzok8/golang -b 1.25 feeds/packages/lang/golang
+echo "配置插件仓库源成功";
+./scripts/feeds update -a;
+./scripts/feeds install -a;
