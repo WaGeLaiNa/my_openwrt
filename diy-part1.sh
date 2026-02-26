@@ -24,10 +24,8 @@ sed -i '2i src-git small https://github.com/kenzok8/small' feeds.conf.default
 rm -rf feeds/packages/net/{alist,adguardhome,mosdns,xray*,v2ray*,v2ray*,sing*,smartdns}
 rm -rf feeds/packages/utils/v2dat
 rm -rf feeds/small/luci-app-passwall*
-# rm -rf feeds/packages/lang/golang
-# git clone https://github.com/kenzok8/golang feeds/packages/lang/golang
 rm -rf feeds/packages/lang/golang
 git clone https://github.com/kenzok8/golang -b 1.26 feeds/packages/lang/golang
 echo "配置插件仓库源成功";
-./scripts/feeds update -a;
-./scripts/feeds install -a;
+./scripts/feeds update -a;./scripts/feeds install -a;
+echo "重新更新并安装依赖文件";
