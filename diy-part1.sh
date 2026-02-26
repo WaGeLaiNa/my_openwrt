@@ -27,7 +27,7 @@ rm -rf feeds/small/luci-app-passwall*
 # rm -rf feeds/packages/lang/golang
 # git clone https://github.com/kenzok8/golang feeds/packages/lang/golang
 rm -rf feeds/packages/lang/golang
-git clone https://github.com/kenzok8/golang -b 1.25 feeds/packages/lang/golang
+git clone https://github.com/kenzok8/golang -b 1.26 feeds/packages/lang/golang
 echo "配置插件仓库源成功";
 ./scripts/feeds update -a;
 ./scripts/feeds install -a;
