@@ -1,8 +1,8 @@
 src-git helloworld https://github.com/fw876/helloworld.git
+src-git kenzo https://github.com/kenzok8/openwrt-packages
+src-git small https://github.com/kenzok8/small
 src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main
 src-git passwall_luci https://github.com/Openwrt-Passwall/openwrt-passwall.git;main
-src-git kenzo https://github.com/kenzok8/openwrt-packages
-#src-git small https://github.com/kenzok8/small
 src-git bandix https://github.com/timsaya/luci-app-bandix.git
 src-git bandixlib https://github.com/timsaya/openwrt-bandix.git
 src-git packages https://git.openwrt.org/feed/packages.git
